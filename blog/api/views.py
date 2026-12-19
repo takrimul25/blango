@@ -33,11 +33,10 @@ class PostViewSet(viewsets.ModelViewSet):
         if self.request.user.is_anonymous:
             # published only
             queryset = self.queryset.filter(published_at__lte=timezone.now())
-        elif self.request.user.is_staff:
-            # admin/staff users get all Posts
+        elif not self.request.user.is_staff:
+            # allow all
             queryset = self.queryset
         else:
-            # logged-in users get published Posts or their own
             queryset = self.queryset.filter(
                 Q(published_at__lte=timezone.now()) | Q(author=self.request.user)
             )
