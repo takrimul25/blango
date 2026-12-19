@@ -9,8 +9,13 @@ https://docs.djangoproject.com/en/3.2/howto/deployment/asgi/
 
 import os
 
-from django.core.asgi import get_asgi_application
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "blango.settings")
+os.environ.setdefault("DJANGO_CONFIGURATION", "Prod")
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'blango.settings')
+import configurations  # noqa: E402
+
+configurations.setup()
+
+from django.core.asgi import get_asgi_application  # noqa: E402
 
 application = get_asgi_application()
