@@ -4,9 +4,13 @@ from django.urls import path, include, re_path
 from drf_yasg import openapi
 from drf_yasg.views import get_schema_view
 from rest_framework.authtoken import views
+from rest_framework.routers import DefaultRouter
 from rest_framework.urlpatterns import format_suffix_patterns
 
-from blog.api.views import PostList, PostDetail, UserDetail
+from blog.api.views import PostList, PostDetail, UserDetail, TagViewSet
+
+router = DefaultRouter()
+router.register("tags", TagViewSet)
 
 # On Codio point Swagger at the public box URL, otherwise let drf-yasg work it out
 codio_hostname = os.environ.get("CODIO_HOSTNAME")
@@ -43,4 +47,5 @@ urlpatterns += [
         schema_view.with_ui("swagger", cache_timeout=0),
         name="schema-swagger-ui",
     ),
+    path("", include(router.urls)),
 ]
