@@ -12,3 +12,4 @@ django-allauth==0.45.0
 argon2-cffi==20.1.0
 django-versatileimagefield==2.2
 Pillow>=9.0
+djangorestframework-simplejwt==5.2.2
