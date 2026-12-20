@@ -13,6 +13,7 @@ from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
 
 from blango_auth.models import User
+from blog.api.filters import PostFilterSet
 from blog.api.permissions import AuthorModifyOrReadOnly, IsAdminUserForObject
 from blog.api.serializers import (
     PostSerializer,
@@ -21,13 +22,10 @@ from blog.api.serializers import (
     UserSerializer,
 )
 from blog.models import Post, Tag
-import django_filters.rest_framework
-from blog.api.filters import PostFilterSet
-
 
 
 class PostViewSet(viewsets.ModelViewSet):
-    ffilterset_class = PostFilterSet
+    filterset_class = PostFilterSet
     ordering_fields = ["published_at", "author", "title", "slug"]
     permission_classes = [AuthorModifyOrReadOnly | IsAdminUserForObject]
     # still used as the starting point in get_queryset()
@@ -119,7 +117,7 @@ class TagViewSet(viewsets.ModelViewSet):
     @action(methods=["get"], detail=True, name="Posts with the Tag")
     def posts(self, request, pk=None):
         tag = self.get_object()
-        page = self.paginate_queryset(tag.posts)
+        page = self.paginate_queryset(tag.posts.all())
         if page is not None:
             post_serializer = PostSerializer(
                 page, many=True, context={"request": request}
