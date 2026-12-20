@@ -21,9 +21,14 @@ from blog.api.serializers import (
     UserSerializer,
 )
 from blog.models import Post, Tag
+import django_filters.rest_framework
+from blog.api.filters import PostFilterSet
+
 
 
 class PostViewSet(viewsets.ModelViewSet):
+    ffilterset_class = PostFilterSet
+    ordering_fields = ["published_at", "author", "title", "slug"]
     permission_classes = [AuthorModifyOrReadOnly | IsAdminUserForObject]
     # still used as the starting point in get_queryset()
     queryset = Post.objects.all()
