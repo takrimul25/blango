@@ -15,6 +15,8 @@ from pathlib import Path
 
 import dj_database_url
 from configurations import Configuration, values
+from datetime import timedelta
+
 
 # Set automatically inside Codio. When it is missing (e.g. running locally)
 # the Codio-specific iframe/cookie settings below are skipped.
@@ -135,6 +137,10 @@ class Dev(Configuration):
         "django.contrib.auth.hashers.PBKDF2SHA1PasswordHasher",
         "django.contrib.auth.hashers.BCryptSHA256PasswordHasher",
     ]
+    SIMPLE_JWT = {
+        "ACCESS_TOKEN_LIFETIME": timedelta(days=1),
+        "REFRESH_TOKEN_LIFETIME": timedelta(days=7),
+    }
 
     # Internationalization
     # https://docs.djangoproject.com/en/3.2/topics/i18n/
@@ -227,6 +233,7 @@ class Dev(Configuration):
             "rest_framework.authentication.BasicAuthentication",
             "rest_framework.authentication.SessionAuthentication",
             "rest_framework.authentication.TokenAuthentication",
+            "rest_framework_simplejwt.authentication.JWTAuthentication",
         ],
         "DEFAULT_PERMISSION_CLASSES": [
             "rest_framework.permissions.IsAuthenticatedOrReadOnly",
