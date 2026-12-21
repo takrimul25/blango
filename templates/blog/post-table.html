@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Blango Post Table{% endblock %}
+{% block content %}
+<h2>Blog Posts</h2>
+<div id="react_root"></div>
+<script>
+  const postListUrl = "{{ post_list_url }}"
+</script>
+<script type="text/babel" src="{% static "blog/blog.js" %}"></script>
+{% endblock %}

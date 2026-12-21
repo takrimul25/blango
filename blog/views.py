@@ -2,6 +2,7 @@ import logging
 
 from django.http import HttpResponse
 from django.shortcuts import render, get_object_or_404, redirect
+from django.urls import reverse
 from django.utils import timezone
 
 from blog.forms import CommentForm
@@ -47,4 +48,11 @@ def post_detail(request, slug):
 
     return render(
         request, "blog/post-detail.html", {"post": post, "comment_form": comment_form}
+    )
+
+
+def post_table(request):
+    # The React app in blog/static/blog/blog.js fetches Posts from this API URL
+    return render(
+        request, "blog/post-table.html", {"post_list_url": reverse("post-list")}
     )
